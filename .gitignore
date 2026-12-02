@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+frontend/dist/
+target/
+*.sqlite3*
+.env
+src-tauri/binaries/
+build/
+dist/
+*.spec
+/ObsIA-referencia/
+
+.ruff_cache/

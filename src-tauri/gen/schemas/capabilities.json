@@ -1,0 +1,1 @@
+{"main":{"identifier":"main","description":"Janela principal com seleção explícita de pasta","local":true,"windows":["main"],"permissions":["core:default","dialog:allow-open"]}}
