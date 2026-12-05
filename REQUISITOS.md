@@ -33,18 +33,39 @@ O estudante deve poder abrir o ObsIA e encontrar uma próxima ação útil, de p
 7. **Controle do estudante:** objetivos, fontes, notificações, frequência de avaliações, modelo e orçamento são configuráveis; não executar análises profundas pagas sem consentimento.
 8. **Evolução incremental:** preservar funcionalidades existentes e suas bases SQLite por meio de migrações aditivas e testes.
 9. **Qualidade pedagógica antes de economia extrema:** não aprovar perguntas ambíguas ou não fundamentadas apenas para reduzir gasto.
+10. **Documente função da IA e do programa:** Documente em um arquivo .md as funções que a IA vai ter sobre o programa e o custo de tokens dela, apenas para análise técnica, não é para ficar atualizando toda hora, apenas quando uma nova função for adicionada, assim como função do próprio aplicativo.
 
 ### 1.2 O que muda em relação à versão 0.1.0
 
-| Antes | Agora |
-|---|---|
-| Prova obrigatória de 10 questões a cada dia | Prova **sob demanda ou periódica**, sem geração automática obrigatória diária |
-| Dashboard orientado à prova do dia | Dashboard orientado a **próximo foco**, revisão e evolução |
-| Progresso majoritariamente por resultados de provas | Evidências de quizzes, exercícios, revisões e avaliações |
-| IA chamada ao criar prova quando necessário | **Gerenciador central de chamadas**, com seleção de conteúdo, cache, limites e registro de custos |
-| Conceitos extraídos de títulos/subtítulos | **Blocos de conhecimento revisáveis**, vinculados a notas, objetivo, atividades e dependências opcionais |
-| Configurações distribuídas pelo aplicativo | **Assistente de primeiro acesso (onboarding)**, com configurações posteriores acessíveis |
-| Provedor e política de retenção preenchidos manualmente | **Provedores conhecidos pré-configurados**, política preenchida automaticamente a partir de catálogo verificável |
+A versão 0.2.0 redefine algumas funcionalidades e prioridades do ObsIA, mantendo a compatibilidade com o que já foi desenvolvido.
+
+1. Provas e avaliações
+
+As provas deixam de ser obrigatórias e geradas diariamente. Passam a ser realizadas sob demanda ou periodicamente, conforme a necessidade do estudante e as recomendações do agente.
+
+2. Dashboard e direcionamento de estudos
+
+O Dashboard deixa de priorizar a prova do dia e passa a apresentar o próximo foco de estudo, revisões pendentes, atividades recomendadas e evolução do conhecimento.
+
+3. Acompanhamento do aprendizado
+
+O progresso do estudante passa a considerar diferentes evidências de aprendizagem, incluindo mini-quizzes, exercícios práticos, revisões e avaliações. Os resultados das provas deixam de ser o principal indicador de domínio.
+
+4. Gerenciamento das chamadas de IA
+
+Será implementado um gerenciador central responsável por controlar as solicitações aos modelos de inteligência artificial. Esse componente deverá selecionar apenas os conteúdos necessários, reutilizar informações já processadas, evitar chamadas duplicadas, estabelecer limites de consumo e registrar os custos de utilização.
+
+5. Organização do conhecimento
+
+Os conceitos inicialmente identificados pelos títulos e subtítulos das anotações evoluirão para blocos de conhecimento revisáveis. Cada bloco poderá estar vinculado a anotações, objetivos, atividades e outros conhecimentos relacionados, incluindo dependências entre assuntos quando necessário.
+
+6. Configuração inicial do aplicativo
+
+Será implementado um assistente de primeiro acesso (onboarding), responsável por orientar o estudante na configuração inicial do ObsIA. Nele, o usuário poderá definir seus objetivos, selecionar fontes de estudo, configurar o provedor de IA e estabelecer preferências. Essas configurações continuarão disponíveis para edição posteriormente.
+
+7. Configuração dos provedores de IA
+
+O ObsIA passará a oferecer provedores conhecidos pré-configurados, simplificando a integração com modelos de inteligência artificial. Endereços de API e links oficiais das políticas de retenção serão preenchidos automaticamente a partir de um catálogo verificável, reduzindo a necessidade de configurações manuais. Também será mantida a possibilidade de configurar provedores personalizados.
 
 **Regra de compatibilidade:** manter provas, respostas, gabaritos, histórico, fontes e domínio registrados no banco anterior; não apagar nem migrar destrutivamente dados para tornar a nova visão possível.
 
